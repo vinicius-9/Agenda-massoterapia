@@ -33,22 +33,33 @@ web.
 
 
 
-## Atualizações
+## Como executar
 
-- **Agenda:** datas em dd/MM/yyyy e hora com AM/PM (ex.: 2:00 PM). Dá para escolher no calendário ou digitar.
-- **Clientes:** agora dá para excluir um cliente. Se ele tiver agendamento pendente ou confirmado, o sistema não deixa.
-- **Perfil:** além de nome e especialidades, o terapeuta pode trocar a senha, informando a atual.
-- **Recuperação de senha:** o sistema manda um código de 6 dígitos para o e-mail, válido por 15 minutos. Sem o código certo, a senha não muda.
+**Requisitos:** .NET SDK 10 e PostgreSQL.
 
+**1. Criar o banco e as tabelas**
+Crie um banco chamado `agendamento` no PostgreSQL e execute nele o script `Database/banco_dados_agendamento.sql`. Ele cria todas as tabelas e as especialidades padrão, inclusive as colunas da recuperação de senha, então não precisa rodar mais nada.
 
- ## script usado no banco de dados   
+**2. Configurar o `.env`**
+Crie um arquivo `.env` dentro da pasta `Backend/` com estas variáveis, trocando pelos seus dados:
 
-  para guardar o código, a validade e as tentativas erradas, rodei isto na tabela `terapeuta`:
-   
-     ALTER TABLE terapeuta
-          ADD COLUMN IF NOT EXISTS codigo_recuperacao_hash VARCHAR(64),
-          ADD COLUMN IF NOT EXISTS codigo_recuperacao_expira TIMESTAMP,
-          ADD COLUMN IF NOT EXISTS codigo_recuperacao_tentativas INT NOT NULL DEFAULT 0;
+```
+POSTGRES_CONNECTION=Host=localhost;Port=5432;Database=agendamento;Username=postgres;Password=SUA_SENHA_AQUI
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_USER=seu_usuario_smtp
+SMTP_PASSWORD=sua_senha_smtp
+SMTP_FROM=seu_email_remetente@exemplo.com
+APP_URL=http://localhost:5000
+```
 
- 
- o código de recuperação de senha é enviado pelo Brevo, um serviço de e-mail com plano gratuito, configurado pelo arquivo `.env` .  
+O Brevo é o serviço de e-mail que envia o código de recuperação de senha: crie uma conta gratuita e use as credenciais SMTP dela.
+
+**3. Rodar o projeto**
+Dentro da pasta `Backend/`:
+
+```
+dotnet run
+```
+
+Abra no navegador o endereço que aparecer no terminal.
