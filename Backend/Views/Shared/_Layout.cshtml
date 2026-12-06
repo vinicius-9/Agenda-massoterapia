@@ -1,0 +1,40 @@
+@{
+    var controlador = ViewContext.RouteData.Values["controller"]?.ToString();
+    var acao = ViewContext.RouteData.Values["action"]?.ToString();
+    string Ativo(string c, string? a = null) => controlador == c && (a is null || acao == a) ? "ativo" : "";
+}
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <link rel="icon" href="~/favicon.ico">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="~/css/base.css">
+  <link rel="stylesheet" href="~/css/app.css" asp-append-version="true">
+  <title>@ViewData["Title"] - Bem-Estar Agenda</title>
+</head>
+<body>
+  <header class="topo">
+    <div class="topo-conteudo">
+      <a class="marca" asp-controller="Agendamentos" asp-action="Index">Bem-Estar <span>Agenda</span></a>
+      <nav>
+        <a asp-controller="Agendamentos" asp-action="Index" class="@Ativo("Agendamentos")">Agendamentos</a>
+        <a asp-controller="Clientes" asp-action="Index" class="@Ativo("Clientes")">Clientes</a>
+        <a asp-controller="Servicos" asp-action="Index" class="@Ativo("Servicos")">Serviços</a>
+        <a asp-controller="Conta" asp-action="Perfil" class="@Ativo("Conta", "Perfil")">Perfil</a>
+      </nav>
+      <form class="sessao" method="post" asp-controller="Conta" asp-action="Sair">
+        <span>Olá, @User.Identity?.Name</span>
+        <button class="sec">Sair</button>
+      </form>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    @RenderBody()
+  </main>
+
+  <script src="~/js/site.js" asp-append-version="true"></script>
+  @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

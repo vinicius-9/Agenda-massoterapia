@@ -1,0 +1,56 @@
+@model ServicosViewModel
+@using System.Globalization
+@{
+    ViewData["Title"] = "Serviços";
+    var ptBr = new CultureInfo("pt-BR");
+}
+@if (!string.IsNullOrEmpty(Model.Erro))
+{
+    <div class="msg">@Model.Erro</div>
+}
+
+<div class="grade">
+  <section class="box">
+    <h3>Novo serviço</h3>
+    @if (Model.Opcoes.Count == 0)
+    {
+        <p class="peq">Marque suas especialidades no <a asp-controller="Conta" asp-action="Perfil">Perfil</a> para cadastrar serviços.</p>
+    }
+    else
+    {
+        <form method="post" asp-controller="Servicos" asp-action="Criar">
+          <select id="tipo" name="EspecialidadeId" required>
+            <option value="" disabled selected hidden>Tipo de serviço</option>
+            @foreach (var o in Model.Opcoes)
+            {
+                <option value="@o.Id" data-duracao="@o.DuracaoPadrao" data-preco="@(o.PrecoPadrao.ToString("0.##", CultureInfo.InvariantCulture))">@o.Nome</option>
+            }
+          </select>
+          <input id="duracao" name="DuracaoMinutos" type="number" min="1" placeholder="Duração (min)" required>
+          <input id="preco" name="Preco" type="number" min="0" step="1" placeholder="Preço (R$)" required>
+          <button>Cadastrar serviço</button>
+        </form>
+    }
+  </section>
+
+  <section class="box">
+    <h3>Serviços oferecidos</h3>
+    <div>
+      @foreach (var s in Model.Itens)
+      {
+          <div class="linha">
+            <b>@s.Nome</b>
+            <span class="peq">@s.DuracaoMinutos min · @s.Preco.ToString("C", ptBr)</span>
+          </div>
+      }
+      @if (Model.Itens.Count == 0)
+      {
+          <p class="peq">Nenhum serviço cadastrado.</p>
+      }
+    </div>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="~/js/servicos.js"></script>
+}

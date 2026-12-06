@@ -1,0 +1,47 @@
+@model ClientesViewModel
+@{
+    ViewData["Title"] = "Clientes";
+}
+@if (!string.IsNullOrEmpty(Model.Erro))
+{
+    <div class="msg">@Model.Erro</div>
+}
+
+<div class="grade">
+  <section class="box">
+    <h3>Novo cliente</h3>
+    <form method="post" asp-controller="Clientes" asp-action="Criar">
+      <input name="Nome" placeholder="Nome" value="@Model.Nome" required>
+      <input name="Telefone" placeholder="Telefone" value="@Model.Telefone" required>
+      <input name="Observacoes" placeholder="Observações" value="@Model.Observacoes">
+      <button>Cadastrar cliente</button>
+    </form>
+  </section>
+
+  <section class="box">
+    <h3>Meus clientes</h3>
+    <form method="get" asp-controller="Clientes" asp-action="Index">
+      <input name="busca" placeholder="Buscar por nome ou telefone (Enter)" value="@Model.Busca">
+    </form>
+    <div>
+      @foreach (var c in Model.Itens)
+      {
+          <div class="linha">
+            <div>
+              <b>@c.Nome</b>
+              <div class="peq">@c.Telefone@(string.IsNullOrEmpty(c.Observacoes) ? "" : " · " + c.Observacoes)</div>
+            </div>
+            <div class="acoes">
+              <form method="post" asp-controller="Clientes" asp-action="Excluir" asp-route-id="@c.Id" onsubmit="return confirm('Excluir este cliente?');">
+                <button class="sec">Excluir</button>
+              </form>
+            </div>
+          </div>
+      }
+      @if (Model.Itens.Count == 0)
+      {
+          <p class="peq">Nenhum cliente encontrado.</p>
+      }
+    </div>
+  </section>
+</div>

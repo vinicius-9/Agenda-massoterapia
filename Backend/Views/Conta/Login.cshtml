@@ -1,0 +1,33 @@
+@model LoginViewModel
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = "Entrar";
+}
+<div class="login-limpo">
+<p class="lead">Gerencie seus atendimentos</p>
+
+@if (TempData["Aviso"] is string aviso)
+{
+    <div class="ok">@aviso</div>
+}
+
+<form method="post" asp-controller="Conta" asp-action="Login" novalidate>
+  @if (!string.IsNullOrEmpty(Model.Erro))
+  {
+      <div class="msg">@Model.Erro</div>
+  }
+  <div class="campo c-mail">
+    <input asp-for="Email" class="i-mail" placeholder="E-mail" autocomplete="username">
+  </div>
+  <div class="campo c-lock">
+    <input asp-for="Senha" type="password" class="i-lock" placeholder="Senha" autocomplete="current-password">
+    <button type="button" class="olho" aria-label="Mostrar senha"></button>
+  </div>
+  <button class="principal">Entrar &rarr;</button>
+</form>
+
+<div class="links">
+  <a asp-action="Cadastro">Criar conta</a>
+  <a asp-action="Recuperar">Esqueci a senha</a>
+</div>
+</div>

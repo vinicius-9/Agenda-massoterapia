@@ -1,0 +1,39 @@
+@model CadastroViewModel
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = "Cadastro";
+}
+<h1>Cadastro de Terapeuta</h1>
+<p class="sobre">BEM-ESTAR AGENDA</p>
+<p class="lead">Informe seus dados para criar sua conta.</p>
+
+<form method="post" asp-controller="Conta" asp-action="Cadastro" novalidate>
+  @if (!string.IsNullOrEmpty(Model.Erro))
+  {
+      <div class="msg">@Model.Erro</div>
+  }
+  <div class="campo c-user">
+    <input asp-for="Nome" class="i-user" placeholder="Nome" autocomplete="name">
+  </div>
+  <div class="campo c-mail">
+    <input asp-for="Email" class="i-mail" placeholder="E-mail" autocomplete="username">
+  </div>
+  <div class="campo c-lock">
+    <input asp-for="Senha" type="password" class="i-lock" placeholder="Senha (mínimo 6 caracteres)" autocomplete="new-password">
+    <button type="button" class="olho" aria-label="Mostrar senha"></button>
+  </div>
+  <label class="rotulo">Especialidades</label>
+  <div class="chk">
+    @foreach (var e in Model.Especialidades)
+    {
+        <label class="ck">
+          <input type="checkbox" name="EspecialidadesIds" value="@e.Id" checked="@Model.EspecialidadesIds.Contains(e.Id)"> @e.Nome
+        </label>
+    }
+  </div>
+  <button class="principal">Cadastrar</button>
+</form>
+
+<div class="links centro">
+  <a asp-action="Login">Voltar ao login</a>
+</div>

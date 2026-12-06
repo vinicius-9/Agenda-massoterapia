@@ -1,0 +1,45 @@
+@model PerfilViewModel
+@{
+    ViewData["Title"] = "Perfil";
+}
+<section class="box estreito">
+  <h3>Meu perfil</h3>
+  @if (!string.IsNullOrEmpty(Model.Erro))
+  {
+      <div class="msg">@Model.Erro</div>
+  }
+  @if (TempData["Ok"] is string ok)
+  {
+      <div class="ok">@ok</div>
+  }
+  <form method="post" asp-controller="Conta" asp-action="Perfil" autocomplete="off">
+    <label class="rotulo">Nome</label>
+    <input asp-for="Nome">
+
+    <label class="rotulo">E-mail</label>
+    <input asp-for="Email" disabled>
+
+    <label class="rotulo">Senha atual</label>
+    <div class="campo-senha">
+      <input asp-for="SenhaAtual" type="password" autocomplete="new-password" placeholder="Digite sua senha atual para alterar">
+      <button type="button" class="olho" aria-label="Mostrar senha"></button>
+    </div>
+
+    <label class="rotulo">Nova senha</label>
+    <div class="campo-senha">
+      <input asp-for="NovaSenha" type="password" autocomplete="new-password" placeholder="Opcional: nova senha">
+      <button type="button" class="olho" aria-label="Mostrar senha"></button>
+    </div>
+
+    <label class="rotulo">Especialidades</label>
+    <div class="chk">
+      @foreach (var e in Model.Especialidades)
+      {
+          <label class="ck">
+            <input type="checkbox" name="EspecialidadesIds" value="@e.Id" checked="@Model.EspecialidadesIds.Contains(e.Id)"> @e.Nome
+          </label>
+      }
+    </div>
+    <button>Salvar alterações</button>
+  </form>
+</section>

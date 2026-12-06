@@ -1,0 +1,111 @@
+@using System.Globalization
+@model AgendamentosViewModel
+@{
+    ViewData["Title"] = "Agendamentos";
+    var nomesStatus = new Dictionary<string, string>
+    {
+        ["pendente"] = "Pendente",
+        ["confirmado"] = "Confirmado",
+        ["concluido"] = "Concluído",
+        ["cancelado"] = "Cancelado"
+    };
+    var dataTexto = Model.Data.ToString("yyyy-MM-dd", CultureInfo.InvariantCulture);
+}
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.css">
+
+@if (!string.IsNullOrEmpty(Model.Erro))
+{
+    <div class="msg">@Model.Erro</div>
+}
+
+<div class="grade">
+  <section class="box">
+    <h3>Novo agendamento</h3>
+    <form method="post" asp-controller="Agendamentos" asp-action="Criar">
+      <select name="ClienteId" required>
+        <option value="" disabled selected hidden>Selecione o cliente</option>
+        @foreach (var c in Model.Clientes)
+        {
+            <option value="@c.Id">@c.Nome</option>
+        }
+      </select>
+      <select name="ServicoId" required>
+        <option value="" disabled selected hidden>Selecione o serviço</option>
+        @foreach (var s in Model.Servicos)
+        {
+            <option value="@s.Id">@s.Nome (@s.DuracaoMinutos min)</option>
+        }
+      </select>
+      <input id="dataHora" name="DataHora" type="text" placeholder="dd/mm/aaaa 2:00 PM" required>
+      <button>Agendar</button>
+    </form>
+  </section>
+
+  <section class="box">
+    <h3>Agenda</h3>
+    <form class="filtro" method="get" asp-controller="Agendamentos" asp-action="Index">
+      <select name="modo" onchange="this.form.submit()">
+        <option value="dia" selected="@(Model.Modo == "dia")">Dia</option>
+        <option value="semana" selected="@(Model.Modo == "semana")">Semana</option>
+        <option value="todos" selected="@(Model.Modo == "todos")">Todos</option>
+      </select>
+      <input id="dataFiltro" name="data" type="text" value="@dataTexto">
+    </form>
+
+    <div>
+      @foreach (var a in Model.Itens)
+      {
+          <div class="linha">
+            <div>
+              <b>@a.ClienteNome</b>
+            <div class="peq">@a.ServicoNome · @a.DataHora.ToString("dd/MM/yyyy h:mm tt", CultureInfo.InvariantCulture)</div> 
+            </div>
+            <form class="acoes" method="post" asp-controller="Agendamentos" asp-action="AlterarStatus" asp-route-id="@a.Id">
+              <input type="hidden" name="modo" value="@Model.Modo">
+              <input type="hidden" name="data" value="@dataTexto">
+              <span class="tag @a.Status">@nomesStatus[a.Status]</span>
+              <select name="status" onchange="this.form.submit()">
+                @foreach (var (valor, nome) in nomesStatus)
+                {
+                    <option value="@valor" selected="@(valor == a.Status)">@nome</option>
+                }
+              </select>
+            </form>
+          </div>
+      }
+      @if (Model.Itens.Count == 0)
+      {
+          <p class="peq">Nenhum agendamento.</p>
+      }
+    </div>
+  </section>
+</div>
+
+@section Scripts {
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/flatpickr.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/flatpickr@4.6.13/dist/l10n/pt.js"></script>
+  <script>
+    flatpickr.localize(flatpickr.l10ns.pt);
+
+    flatpickr("#dataHora", {
+      enableTime: true,
+      time_24hr: false,
+      dateFormat: "Y-m-d\\TH:i",
+      altInput: true,
+      altFormat: "d/m/Y h:i K",
+      allowInput: true,
+  
+    });
+
+    flatpickr("#dataFiltro", {
+      dateFormat: "Y-m-d",
+      altInput: true,
+      altFormat: "d/m/Y",
+      allowInput: true,
+  
+      onChange: function (selectedDates, dateStr, instance) {
+        instance.input.form.submit();
+      }
+    });
+  </script>
+}

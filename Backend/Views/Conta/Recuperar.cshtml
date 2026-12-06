@@ -1,0 +1,62 @@
+@model RecuperarViewModel
+@{
+    Layout = "_LayoutAuth";
+    ViewData["Title"] = "Recuperação de senha";
+}
+<h1>Recuperação de Senha</h1>
+<p class="sobre">BEM-ESTAR AGENDA</p>
+@if (Model.CodigoEnviado)
+{
+    <p class="lead">Digite o código enviado ao seu e-mail e escolha a nova senha.</p>
+}
+else
+{
+    <p class="lead">Informe seu e-mail para receber um código de confirmação.</p>
+}
+
+@if (!string.IsNullOrEmpty(Model.Aviso))
+{
+    <div class="ok">@Model.Aviso</div>
+}
+@if (!string.IsNullOrEmpty(Model.Erro))
+{
+    <div class="msg">@Model.Erro</div>
+}
+
+@if (!Model.CodigoEnviado)
+{
+    <form method="post" asp-controller="Conta" asp-action="EnviarCodigo" novalidate>
+      <div class="campo c-mail">
+        <input asp-for="Email" class="i-mail" placeholder="E-mail cadastrado" value="@Model.Email" autocomplete="username">
+      </div>
+
+      <button class="principal">Enviar código</button>
+    </form>
+}
+else
+{
+    <form method="post" asp-controller="Conta" asp-action="ConfirmarRecuperacao" novalidate>
+      <div class="campo c-mail">
+        <input asp-for="Email" class="i-mail" placeholder="E-mail cadastrado" value="@Model.Email" readonly>
+      </div>
+
+      <div class="campo c-lock">
+        <input asp-for="Codigo" class="i-lock" placeholder="Código de 6 dígitos" inputmode="numeric" maxlength="6" autocomplete="one-time-code">
+      </div>
+
+      <div class="campo c-lock">
+        <input asp-for="NovaSenha" type="password" class="i-lock" placeholder="Nova senha" autocomplete="new-password">
+        <button type="button" class="olho" aria-label="Mostrar senha"></button>
+      </div>
+
+      <button class="principal">Salvar nova senha</button>
+    </form>
+
+    <div class="links centro">
+      <a asp-action="Recuperar" asp-route-email="@Model.Email">Pedir novo código</a>
+    </div>
+}
+
+<div class="links centro">
+  <a asp-action="Login">Voltar ao login</a>
+</div>
