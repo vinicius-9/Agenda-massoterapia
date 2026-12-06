@@ -11,11 +11,11 @@ using Microsoft.EntityFrameworkCore;
 
 AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
 
-//
+
 var ptBr = new CultureInfo("pt-BR");
 CultureInfo.DefaultThreadCurrentCulture = ptBr;
 CultureInfo.DefaultThreadCurrentUICulture = ptBr;
-//
+
 
 var arquivoEnv = Path.Combine(Directory.GetCurrentDirectory(), ".env");
 if (File.Exists(arquivoEnv))
