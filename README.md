@@ -1,65 +1,80 @@
+# Bem-Estar Agenda
 
-## Resumo simples
-O sistema funciona como uma agenda digital para uma clínica de massoterapia: o usuário 
-cadastra dados, salva no banco, organiza horários e acompanha os atendimentos pela interface 
-web.
+Sistema web de agendamento para clínica de massoterapia. O terapeuta cria uma conta, cadastra seus clientes e serviços e organiza os atendimentos em uma agenda.
 
-## O que o projeto faz
-- Cadastra clientes
-- Cadastra serviços e especialidades
-- Registra agendamentos
-- Controla status do atendimento
-- Permite login e cadastro de conta
-- Exibe a agenda em uma interface web
+## Funcionalidades
 
-## Estrutura das pastas
-- Backend/: contém a aplicação principal em ASP.NET Core MVC
-- Controllers/: controla as páginas e ações do sistema
-- Entities/: representa as classes do banco e as regras principais da aplicação
-- Services/: guarda a lógica e validações do negócio
-- Repositories/: acessa os dados no banco
-- DTOs/: objetos usados para transportar dados entre camadas
-- Views/: páginas da interface do sistema em Razor
-- Data/: configuração do banco e contexto do Entity Framework
-- wwwroot/: arquivos estáticos como CSS, JavaScript e imagens
-- Database/: script SQL do banco de dados
+- Cadastro, login e recuperação de senha por e-mail (código de 6 dígitos)
+- Perfil do terapeuta: nome, especialidades e troca de senha
+- Clientes: cadastrar, buscar e excluir
+- Serviços: duração e preço por especialidade
+- Agendamentos: criar, ver por dia, semana ou todos, e alterar o status (pendente, confirmado, concluído, cancelado)
+- Bloqueio de horários que conflitam com outro agendamento
 
 ## Tecnologias
-- C#
-- ASP.NET Core MVC
-- Entity Framework Core
-- SQL
-- HTML, CSS e JavaScript
 
+C#, ASP.NET Core MVC, Entity Framework Core, PostgreSQL, HTML, CSS e JavaScript.
 
+## Estrutura
+
+| Pasta | Conteúdo |
+|---|---|
+| `Backend/` | Aplicação ASP.NET Core MVC |
+| `Backend/Controllers` | Recebem as ações do usuário |
+| `Backend/Services` | Regras de negócio e validações |
+| `Backend/Repositories` | Acesso ao banco |
+| `Backend/Views` | Telas (Razor) |
+| `Database/` | Script SQL do banco |
 
 ## Como executar
 
-**Requisitos:** .NET SDK 10 e PostgreSQL.
+**Requisitos:** [.NET SDK 10](https://dotnet.microsoft.com/download) e [PostgreSQL](https://www.postgresql.org/download/).
 
-**1. Criar o banco e as tabelas**
-Crie um banco chamado `agendamento` no PostgreSQL e execute nele o script que esta na pasta`Database/banco_dados_agendamento.sql`. Ele cria todas as tabelas e as especialidades padrão, inclusive as colunas da recuperação de senha, então não precisa rodar mais nada.
-
-**2. Configurar o `.env`**
-Crie um arquivo `.env` dentro da pasta `Backend/` com estas variáveis, trocando pelos seus dados:
+**1. Baixar o projeto**
 
 ```
-POSTGRES_CONNECTION=Host=localhost;Port=5432;Database=agendamento;Username=postgres;Password=SUA_SENHA_AQUI
-SMTP_HOST=smtp-relay.brevo.com
-SMTP_PORT=587
-SMTP_USER=seu_usuario_smtp
-SMTP_PASSWORD=sua_senha_smtp
-SMTP_FROM=seu_email_remetente@exemplo.com
-APP_URL=http://localhost:5000
+git clone https://github.com/vinicius-9/Agenda-massoterapia.git
 ```
 
-O Brevo é o serviço de e-mail que envia o código de recuperação de senha: crie uma conta gratuita e use as credenciais SMTP dela.
+**2. Criar o banco**
 
-**3. Rodar o projeto**
-Dentro da pasta `Backend/`:
+No pgAdmin (ou `psql`), crie um banco chamado `agendamento` e execute nele o arquivo `Database/banco_dados_agendamento.sql`. Ele cria as tabelas e as especialidades padrão.
+
+**3. Criar o arquivo `.env`**
+
+Dentro da pasta `Backend/`, crie um arquivo chamado `.env`:
 
 ```
+POSTGRES_CONNECTION=Host=localhost;Port=5432;Database=agendamento;Username=postgres;Password=SUA_SENHA
+```
+
+Troque `SUA_SENHA` pela senha do seu PostgreSQL.
+
+**4. Rodar**
+
+```
+cd Backend
 dotnet run
 ```
 
-Abra no navegador o endereço que aparecer no terminal.
+Abra no navegador o endereço que aparecer no terminal (ex.: `http://localhost:5000`).
+
+## Primeiro uso
+
+1. Clique em **Criar conta** e escolha suas especialidades.
+2. Em **Clientes**, cadastre um cliente.
+3. Em **Agendamentos**, escolha cliente, serviço e horário.
+
+## Recuperação de senha (opcional)
+
+O sistema funciona sem isto. Só a opção "Esqueci a senha" precisa de um serviço de e-mail. Para ativá-la, crie uma conta gratuita no [Brevo](https://www.brevo.com/) e adicione ao `.env`:
+
+```
+SMTP_HOST=smtp-relay.brevo.com
+SMTP_PORT=587
+SMTP_USER=usuario_smtp_do_brevo
+SMTP_PASSWORD=senha_smtp_do_brevo
+SMTP_FROM=seu_email_verificado@exemplo.com
+```
+
+O `SMTP_FROM` precisa ser um e-mail verificado no Brevo.
