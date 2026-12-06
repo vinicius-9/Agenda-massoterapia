@@ -38,7 +38,7 @@ web.
 **Requisitos:** .NET SDK 10 e PostgreSQL.
 
 **1. Criar o banco e as tabelas**
-Crie um banco chamado `agendamento` no PostgreSQL e execute nele o script `Database/banco_dados_agendamento.sql`. Ele cria todas as tabelas e as especialidades padrão, inclusive as colunas da recuperação de senha, então não precisa rodar mais nada.
+Crie um banco chamado `agendamento` no PostgreSQL e execute nele o script que esta na pasta`Database/banco_dados_agendamento.sql`. Ele cria todas as tabelas e as especialidades padrão, inclusive as colunas da recuperação de senha, então não precisa rodar mais nada.
 
 **2. Configurar o `.env`**
 Crie um arquivo `.env` dentro da pasta `Backend/` com estas variáveis, trocando pelos seus dados:
